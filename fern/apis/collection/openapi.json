@@ -123,12 +123,6 @@
        "responses": {
   "200": {
     "description": "Utilisateur créé avec succès"
-  },
-  "400": {
-    "description": "Requête invalide"
-  },
-  "409": {
-    "description": "Cette adresse email est déjà utilisée"
   }
 }
         "operationId": "postApiUsers",
