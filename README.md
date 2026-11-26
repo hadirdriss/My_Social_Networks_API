@@ -1,4 +1,4 @@
-# hadir-s-team
+# My Social Networks API
 
 The source of the Fern docs site at https://hadir-s-team.docs.buildwithfern.com.
 
