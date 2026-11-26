@@ -2,7 +2,6 @@
 
 instances:
   - url: hadir-s-team.docs.buildwithfern.com
-title: hadir-s-team | Documentation
 layout:
   searchbar-placement: header
   page-width: full
@@ -39,3 +38,4 @@ typography:
     name: Inter
   bodyFont:
     name: Inter
+title: My Social Networks API
