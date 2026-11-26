@@ -1,0 +1,2439 @@
+{
+  "info": {
+    "title": "My Social Networks API - TP",
+    "version": "1.0.0",
+    "description": "Collection couvrant les endpoints du cahier des charges My Social Networks API v2.0.0. Définir baseUrl (par défaut http://localhost:3000). Les IDs d'exemple doivent être remplacés par des IDs existants."
+  },
+  "tags": [
+    {
+      "name": "Utilisateurs"
+    },
+    {
+      "name": "Événements"
+    },
+    {
+      "name": "Groupes"
+    },
+    {
+      "name": "Discussions"
+    },
+    {
+      "name": "Albums et photos"
+    },
+    {
+      "name": "Sondages"
+    },
+    {
+      "name": "Billetterie"
+    },
+    {
+      "name": "Shopping list"
+    },
+    {
+      "name": "Covoiturage (bonus)"
+    }
+  ],
+  "paths": {
+    "/api/polls": {
+      "get": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Lister sondages",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiPolls",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Lister sondages"
+      },
+      "post": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Créer sondage",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiPolls",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titre",
+                  "eventId",
+                  "creatorId"
+                ],
+                "properties": {
+                  "titre": {
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "type": "integer"
+                  },
+                  "creatorId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "titre": "Repas",
+                "eventId": 1,
+                "creatorId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Créer sondage"
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "Utilisateurs"
+        ],
+        "summary": "Lister utilisateurs",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiUsers",
+        "x-fern-sdk-group-name": [
+          "Utilisateurs"
+        ],
+        "x-fern-sdk-method-name": "Lister utilisateurs"
+      },
+      "post": {
+        "tags": [
+          "Utilisateurs"
+        ],
+        "summary": "Créer utilisateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiUsers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "prenom",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "prenom": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Martin",
+                "email": "paul@example.com",
+                "prenom": "Paul",
+                "password": "Password123!"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Utilisateurs"
+        ],
+        "x-fern-sdk-method-name": "Créer utilisateur"
+      }
+    },
+    "/api/albums": {
+      "get": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Lister albums",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiAlbums",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Lister albums"
+      },
+      "post": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Créer album",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiAlbums",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "eventId"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Souvenirs",
+                "eventId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Créer album"
+      }
+    },
+    "/api/events": {
+      "get": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Lister événements",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiEvents",
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Lister événements"
+      },
+      "post": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Créer événement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiEvents",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titre",
+                  "description",
+                  "lieu",
+                  "photoCouverture",
+                  "dateDebut",
+                  "dateFin",
+                  "capacite",
+                  "publique",
+                  "organizerIds",
+                  "shoppingListActive",
+                  "carpoolActive"
+                ],
+                "properties": {
+                  "lieu": {
+                    "type": "string"
+                  },
+                  "titre": {
+                    "type": "string"
+                  },
+                  "dateFin": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "capacite": {
+                    "type": "integer"
+                  },
+                  "publique": {
+                    "type": "boolean"
+                  },
+                  "dateDebut": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "organizerIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  },
+                  "carpoolActive": {
+                    "type": "boolean"
+                  },
+                  "photoCouverture": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "shoppingListActive": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "lieu": "Paris",
+                "titre": "Concert",
+                "dateFin": "2026-12-15T22:00:00",
+                "capacite": 100,
+                "publique": true,
+                "dateDebut": "2026-12-15T18:00:00",
+                "description": "Soirée musicale",
+                "organizerIds": [
+                  2
+                ],
+                "carpoolActive": true,
+                "photoCouverture": "https://example.com/event.jpg",
+                "shoppingListActive": true
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Créer événement"
+      }
+    },
+    "/api/groups": {
+      "get": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Lister groupes",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiGroups",
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Lister groupes"
+      },
+      "post": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Créer groupe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiGroups",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "description",
+                  "icone",
+                  "photoCouverture",
+                  "type",
+                  "membresPeuventPublier",
+                  "membresPeuventCreerEvenements"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "icone": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "photoCouverture": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "membresPeuventPublier": {
+                    "type": "boolean"
+                  },
+                  "membresPeuventCreerEvenements": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Groupe EFREI",
+                "type": "prive",
+                "icone": "https://example.com/icon.png",
+                "description": "Groupe de travail",
+                "photoCouverture": "https://example.com/group.jpg",
+                "membresPeuventPublier": true,
+                "membresPeuventCreerEvenements": false
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Créer groupe"
+      }
+    },
+    "/api/polls/1": {
+      "get": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Lire sondage",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiPolls1",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Lire sondage"
+      },
+      "put": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Modifier sondage",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiPolls1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titre"
+                ],
+                "properties": {
+                  "titre": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "titre": "Choix du repas"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Modifier sondage"
+      },
+      "delete": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Supprimer sondage",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiPolls1",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Supprimer sondage"
+      }
+    },
+    "/api/threads": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Lister fils",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiThreads",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Lister fils"
+      },
+      "post": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Créer fil groupe OU événement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiThreads",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titre",
+                  "groupId"
+                ],
+                "properties": {
+                  "titre": {
+                    "type": "string"
+                  },
+                  "groupId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "titre": "Discussion",
+                "groupId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Créer fil groupe OU événement"
+      }
+    },
+    "/api/tickets": {
+      "get": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Lister billets",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiTickets",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Lister billets"
+      }
+    },
+    "/api/users/1": {
+      "get": {
+        "tags": [
+          "Utilisateurs"
+        ],
+        "summary": "Lire utilisateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiUsers1",
+        "x-fern-sdk-group-name": [
+          "Utilisateurs"
+        ],
+        "x-fern-sdk-method-name": "Lire utilisateur"
+      },
+      "put": {
+        "tags": [
+          "Utilisateurs"
+        ],
+        "summary": "Modifier utilisateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiUsers1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prenom"
+                ],
+                "properties": {
+                  "prenom": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "prenom": "Jeanne"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Utilisateurs"
+        ],
+        "x-fern-sdk-method-name": "Modifier utilisateur"
+      },
+      "delete": {
+        "tags": [
+          "Utilisateurs"
+        ],
+        "summary": "Supprimer utilisateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiUsers1",
+        "x-fern-sdk-group-name": [
+          "Utilisateurs"
+        ],
+        "x-fern-sdk-method-name": "Supprimer utilisateur"
+      }
+    },
+    "/api/albums/1": {
+      "get": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Lire album",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiAlbums1",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Lire album"
+      },
+      "put": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Modifier album",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiAlbums1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Souvenirs 2026"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Modifier album"
+      },
+      "delete": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Supprimer album",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiAlbums1",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Supprimer album"
+      }
+    },
+    "/api/carpools": {
+      "get": {
+        "tags": [
+          "Covoiturage (bonus)"
+        ],
+        "summary": "Lister trajets",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiCarpools",
+        "x-fern-sdk-group-name": [
+          "Covoiturage (bonus)"
+        ],
+        "x-fern-sdk-method-name": "Lister trajets"
+      },
+      "post": {
+        "tags": [
+          "Covoiturage (bonus)"
+        ],
+        "summary": "Créer trajet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiCarpools",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "lieuDepart",
+                  "heureDepart",
+                  "prix",
+                  "placesDisponibles",
+                  "ecartMaxMinutes",
+                  "eventId",
+                  "userId"
+                ],
+                "properties": {
+                  "prix": {
+                    "type": "integer"
+                  },
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "eventId": {
+                    "type": "integer"
+                  },
+                  "lieuDepart": {
+                    "type": "string"
+                  },
+                  "heureDepart": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "ecartMaxMinutes": {
+                    "type": "integer"
+                  },
+                  "placesDisponibles": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "prix": 5,
+                "userId": 2,
+                "eventId": 1,
+                "lieuDepart": "Gare de Massy",
+                "heureDepart": "2026-12-15T16:00:00",
+                "ecartMaxMinutes": 30,
+                "placesDisponibles": 3
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Covoiturage (bonus)"
+        ],
+        "x-fern-sdk-method-name": "Créer trajet"
+      }
+    },
+    "/api/events/1": {
+      "get": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Lire événement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiEvents1",
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Lire événement"
+      },
+      "put": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Modifier événement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiEvents1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "publique"
+                ],
+                "properties": {
+                  "publique": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "example": {
+                "publique": false
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Modifier événement"
+      },
+      "delete": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Supprimer événement",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiEvents1",
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Supprimer événement"
+      }
+    },
+    "/api/groups/1": {
+      "get": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Lire groupe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiGroups1",
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Lire groupe"
+      },
+      "put": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Modifier groupe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiGroups1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "type": "secret"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Modifier groupe"
+      },
+      "delete": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Supprimer groupe",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiGroups1",
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Supprimer groupe"
+      }
+    },
+    "/api/threads/1": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Lire fil",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiThreads1",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Lire fil"
+      },
+      "put": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Modifier fil",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiThreads1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "titre"
+                ],
+                "properties": {
+                  "titre": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "titre": "Nouveau titre"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Modifier fil"
+      },
+      "delete": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Supprimer fil",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiThreads1",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Supprimer fil"
+      }
+    },
+    "/api/tickets/1": {
+      "get": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Lire billet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiTickets1",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Lire billet"
+      },
+      "put": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Modifier billet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiTickets1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "adresse"
+                ],
+                "properties": {
+                  "adresse": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "adresse": "12 rue Exemple, Paris"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Modifier billet"
+      },
+      "delete": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Supprimer billet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiTickets1",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Supprimer billet"
+      }
+    },
+    "/api/carpools/1": {
+      "get": {
+        "tags": [
+          "Covoiturage (bonus)"
+        ],
+        "summary": "Lire trajet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiCarpools1",
+        "x-fern-sdk-group-name": [
+          "Covoiturage (bonus)"
+        ],
+        "x-fern-sdk-method-name": "Lire trajet"
+      },
+      "put": {
+        "tags": [
+          "Covoiturage (bonus)"
+        ],
+        "summary": "Modifier trajet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiCarpools1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "placesDisponibles"
+                ],
+                "properties": {
+                  "placesDisponibles": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "placesDisponibles": 2
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Covoiturage (bonus)"
+        ],
+        "x-fern-sdk-method-name": "Modifier trajet"
+      },
+      "delete": {
+        "tags": [
+          "Covoiturage (bonus)"
+        ],
+        "summary": "Supprimer trajet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiCarpools1",
+        "x-fern-sdk-group-name": [
+          "Covoiturage (bonus)"
+        ],
+        "x-fern-sdk-method-name": "Supprimer trajet"
+      }
+    },
+    "/api/polls/answers": {
+      "get": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Lister réponses",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiPollsAnswers",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Lister réponses"
+      },
+      "post": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Répondre au sondage",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiPollsAnswers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "questionId",
+                  "optionId",
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "optionId": {
+                    "type": "integer"
+                  },
+                  "questionId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2,
+                "optionId": 1,
+                "questionId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Répondre au sondage"
+      }
+    },
+    "/api/shopping-list": {
+      "get": {
+        "tags": [
+          "Shopping list"
+        ],
+        "summary": "Lister éléments",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "eventId",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "1"
+          }
+        ],
+        "operationId": "getApiShopping-list",
+        "x-fern-sdk-group-name": [
+          "Shopping list"
+        ],
+        "x-fern-sdk-method-name": "Lister éléments"
+      },
+      "post": {
+        "tags": [
+          "Shopping list"
+        ],
+        "summary": "Créer élément",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiShopping-list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "quantite",
+                  "heureArrivee",
+                  "eventId",
+                  "userId"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "eventId": {
+                    "type": "integer"
+                  },
+                  "quantite": {
+                    "type": "integer"
+                  },
+                  "heureArrivee": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Boissons",
+                "userId": 2,
+                "eventId": 1,
+                "quantite": 3,
+                "heureArrivee": "2026-12-15T17:30:00"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Shopping list"
+        ],
+        "x-fern-sdk-method-name": "Créer élément"
+      }
+    },
+    "/api/tickets/types": {
+      "get": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Lister types",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiTicketsTypes",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Lister types"
+      },
+      "post": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Créer type de billet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiTicketsTypes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "montant",
+                  "quantite",
+                  "eventId",
+                  "organizerId"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "eventId": {
+                    "type": "integer"
+                  },
+                  "montant": {
+                    "type": "integer"
+                  },
+                  "quantite": {
+                    "type": "integer"
+                  },
+                  "organizerId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Standard",
+                "eventId": 1,
+                "montant": 25,
+                "quantite": 100,
+                "organizerId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Créer type de billet"
+      }
+    },
+    "/api/albums/1/photos": {
+      "get": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Lister photos",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiAlbums1Photos",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Lister photos"
+      },
+      "post": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Ajouter photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiAlbums1Photos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url",
+                  "userId",
+                  "legende"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "legende": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "url": "https://example.com/photo.jpg",
+                "userId": 2,
+                "legende": "Souvenir"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Ajouter photo"
+      }
+    },
+    "/api/albums/photos/1": {
+      "put": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Modifier photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiAlbumsPhotos1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "legende"
+                ],
+                "properties": {
+                  "legende": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "legende": "Nouvelle légende"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Modifier photo"
+      },
+      "delete": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Supprimer photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiAlbumsPhotos1",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Supprimer photo"
+      }
+    },
+    "/api/polls/answers/1": {
+      "delete": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Supprimer réponse",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiPollsAnswers1",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Supprimer réponse"
+      }
+    },
+    "/api/polls/options/1": {
+      "put": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Modifier option",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiPollsOptions1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "libelle"
+                ],
+                "properties": {
+                  "libelle": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "libelle": "Pizza végétarienne"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Modifier option"
+      },
+      "delete": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Supprimer option",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiPollsOptions1",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Supprimer option"
+      }
+    },
+    "/api/shopping-list/1": {
+      "get": {
+        "tags": [
+          "Shopping list"
+        ],
+        "summary": "Lire élément",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiShopping-list1",
+        "x-fern-sdk-group-name": [
+          "Shopping list"
+        ],
+        "x-fern-sdk-method-name": "Lire élément"
+      },
+      "put": {
+        "tags": [
+          "Shopping list"
+        ],
+        "summary": "Modifier élément",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiShopping-list1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "quantite"
+                ],
+                "properties": {
+                  "quantite": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "quantite": 4
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Shopping list"
+        ],
+        "x-fern-sdk-method-name": "Modifier élément"
+      },
+      "delete": {
+        "tags": [
+          "Shopping list"
+        ],
+        "summary": "Supprimer élément",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiShopping-list1",
+        "x-fern-sdk-group-name": [
+          "Shopping list"
+        ],
+        "x-fern-sdk-method-name": "Supprimer élément"
+      }
+    },
+    "/api/tickets/types/1": {
+      "get": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Lire type",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiTicketsTypes1",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Lire type"
+      },
+      "put": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Modifier type",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiTicketsTypes1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "montant"
+                ],
+                "properties": {
+                  "montant": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "montant": 30
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Modifier type"
+      },
+      "delete": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Supprimer type",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiTicketsTypes1",
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Supprimer type"
+      }
+    },
+    "/api/groups/1/members": {
+      "get": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Lister membres",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiGroups1Members",
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Lister membres"
+      },
+      "post": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Ajouter membre",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiGroups1Members",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Ajouter membre"
+      }
+    },
+    "/api/polls/1/questions": {
+      "get": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Lister questions",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiPolls1Questions",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Lister questions"
+      },
+      "post": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Créer question + options",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiPolls1Questions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu",
+                  "options"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Quel repas ?",
+                "options": [
+                  "Pizza",
+                  "Pâtes"
+                ]
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Créer question + options"
+      }
+    },
+    "/api/polls/questions/1": {
+      "put": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Modifier question",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiPollsQuestions1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Quel plat préférez-vous ?"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Modifier question"
+      },
+      "delete": {
+        "tags": [
+          "Sondages"
+        ],
+        "summary": "Supprimer question",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiPollsQuestions1",
+        "x-fern-sdk-group-name": [
+          "Sondages"
+        ],
+        "x-fern-sdk-method-name": "Supprimer question"
+      }
+    },
+    "/api/threads/1/messages": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Lister messages",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiThreads1Messages",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Lister messages"
+      },
+      "post": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Créer message",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiThreads1Messages",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu",
+                  "authorId"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  },
+                  "authorId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Bonjour",
+                "authorId": 1
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Créer message"
+      }
+    },
+    "/api/threads/messages/1": {
+      "put": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Modifier message",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiThreadsMessages1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Bonjour à tous"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Modifier message"
+      },
+      "delete": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Supprimer message",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiThreadsMessages1",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Supprimer message"
+      }
+    },
+    "/api/tickets/purchase/1": {
+      "post": {
+        "tags": [
+          "Billetterie"
+        ],
+        "summary": "Acheter billet",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiTicketsPurchase1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nom",
+                  "prenom",
+                  "adresse",
+                  "email"
+                ],
+                "properties": {
+                  "nom": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "prenom": {
+                    "type": "string"
+                  },
+                  "adresse": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "nom": "Martin",
+                "email": "alice@example.com",
+                "prenom": "Alice",
+                "adresse": "10 rue Exemple, Paris"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Billetterie"
+        ],
+        "x-fern-sdk-method-name": "Acheter billet"
+      }
+    },
+    "/api/events/1/organizers": {
+      "get": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Lister organisateurs",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiEvents1Organizers",
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Lister organisateurs"
+      },
+      "post": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Ajouter organisateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiEvents1Organizers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Ajouter organisateur"
+      }
+    },
+    "/api/events/1/participants": {
+      "get": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Lister participants",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiEvents1Participants",
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Lister participants"
+      },
+      "post": {
+        "tags": [
+          "Événements"
+        ],
+        "summary": "Ajouter participant",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiEvents1Participants",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Événements"
+        ],
+        "x-fern-sdk-method-name": "Ajouter participant"
+      }
+    },
+    "/api/groups/1/administrators": {
+      "get": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Lister administrateurs",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiGroups1Administrators",
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Lister administrateurs"
+      },
+      "post": {
+        "tags": [
+          "Groupes"
+        ],
+        "summary": "Ajouter administrateur",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiGroups1Administrators",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Groupes"
+        ],
+        "x-fern-sdk-method-name": "Ajouter administrateur"
+      }
+    },
+    "/api/albums/photos/1/comments": {
+      "get": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Lister commentaires photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiAlbumsPhotos1Comments",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Lister commentaires photo"
+      },
+      "post": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Commenter photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiAlbumsPhotos1Comments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu",
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2,
+                "contenu": "Super !"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Commenter photo"
+      }
+    },
+    "/api/albums/photos/comments/1": {
+      "put": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Modifier commentaire photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiAlbumsPhotosComments1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Magnifique"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Modifier commentaire photo"
+      },
+      "delete": {
+        "tags": [
+          "Albums et photos"
+        ],
+        "summary": "Supprimer commentaire photo",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiAlbumsPhotosComments1",
+        "x-fern-sdk-group-name": [
+          "Albums et photos"
+        ],
+        "x-fern-sdk-method-name": "Supprimer commentaire photo"
+      }
+    },
+    "/api/threads/messages/1/comments": {
+      "get": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Lister commentaires",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getApiThreadsMessages1Comments",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Lister commentaires"
+      },
+      "post": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Commenter message",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postApiThreadsMessages1Comments",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu",
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  },
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "userId": 2,
+                "contenu": "D'accord"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Commenter message"
+      }
+    },
+    "/api/threads/messages/comments/1": {
+      "put": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Modifier commentaire",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "putApiThreadsMessagesComments1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "contenu"
+                ],
+                "properties": {
+                  "contenu": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "contenu": "Très bien"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Modifier commentaire"
+      },
+      "delete": {
+        "tags": [
+          "Discussions"
+        ],
+        "summary": "Supprimer commentaire",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteApiThreadsMessagesComments1",
+        "x-fern-sdk-group-name": [
+          "Discussions"
+        ],
+        "x-fern-sdk-method-name": "Supprimer commentaire"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}
