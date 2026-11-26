@@ -120,11 +120,11 @@
           "Utilisateurs"
         ],
         "summary": "Créer utilisateur",
-       "responses": {
-  "200": {
-    "description": "Utilisateur créé avec succès"
-  }
-}
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
         "operationId": "postApiUsers",
         "requestBody": {
           "content": {
