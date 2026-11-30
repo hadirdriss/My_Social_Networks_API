@@ -1,0 +1,10 @@
+const r=require("express").Router(), crud=require("../controllers/crudFactory"), {Thread,Message,MessageComment}=require("../models");
+const t=crud(Thread),m=crud(Message),c=crud(MessageComment);
+r.post("/",t.create);r.get("/",t.list);r.get("/:id",t.get);r.put("/:id",t.update);r.delete("/:id",t.remove);
+r.post("/:id/messages",async(req,res)=>{try{const item=await Message.create({...req.body,threadId:req.params.id});res.status(201).json(item);}catch(e){res.status(400).json({message:e.message});}});
+r.get("/:id/messages",async(req,res)=>{const items=await Message.findAll({where:{threadId:req.params.id}});res.json(items);});
+r.put("/messages/:messageId",m.update);r.delete("/messages/:messageId",m.remove);
+r.post("/messages/:messageId/comments",async(req,res)=>{try{const item=await MessageComment.create({...req.body,messageId:req.params.messageId});res.status(201).json(item);}catch(e){res.status(400).json({message:e.message});}});
+r.get("/messages/:messageId/comments",async(req,res)=>res.json(await MessageComment.findAll({where:{messageId:req.params.messageId}})));
+r.put("/messages/comments/:id",c.update);r.delete("/messages/comments/:id",c.remove);
+module.exports=r;

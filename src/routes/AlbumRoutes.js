@@ -1,0 +1,10 @@
+const r=require("express").Router(),crud=require("../controllers/crudFactory"),{Album,Photo,PhotoComment}=require("../models"),rel=require("../controllers/relations");
+const a=crud(Album),p=crud(Photo),c=crud(PhotoComment);
+r.post("/",a.create);r.get("/",a.list);r.get("/:id",a.get);r.put("/:id",a.update);r.delete("/:id",a.remove);
+r.post("/:albumId/photos",rel.addPhoto);
+r.get("/:albumId/photos",async(req,res)=>res.json(await Photo.findAll({where:{albumId:req.params.albumId}})));
+r.put("/photos/:id",p.update);r.delete("/photos/:id",p.remove);
+r.post("/photos/:photoId/comments",rel.addPhotoComment);
+r.get("/photos/:photoId/comments",async(req,res)=>res.json(await PhotoComment.findAll({where:{photoId:req.params.photoId}})));
+r.put("/photos/comments/:id",c.update);r.delete("/photos/comments/:id",c.remove);
+module.exports=r;

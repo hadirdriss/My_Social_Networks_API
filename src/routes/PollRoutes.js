@@ -1,0 +1,10 @@
+const r=require("express").Router(),crud=require("../controllers/crudFactory"),{Poll,PollQuestion,PollOption,PollResponse}=require("../models"),rel=require("../controllers/relations");
+const p=crud(Poll),q=crud(PollQuestion),o=crud(PollOption),a=crud(PollResponse);
+r.post("/",p.create);r.get("/",p.list);r.get("/:id",p.get);r.put("/:id",p.update);r.delete("/:id",p.remove);
+r.post("/:id/questions",rel.createPollQuestion);
+r.get("/:id/questions",async(req,res)=>res.json(await PollQuestion.findAll({where:{pollId:req.params.id},include:[{model:PollOption,as:"options"}]})));
+r.put("/questions/:id",q.update);r.delete("/questions/:id",q.remove);
+r.put("/options/:id",o.update);r.delete("/options/:id",o.remove);
+r.post("/answers",rel.answerPoll);
+r.get("/answers",a.list);r.delete("/answers/:id",a.remove);
+module.exports=r;
